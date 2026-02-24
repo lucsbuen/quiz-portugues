@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz — O Conto Maravilhoso</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Patrick+Hand&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Quicksand', sans-serif;
+    background: #1a1a2e;
+    color: #e0e0e0;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+  }
+
+  .slide {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100vw;
+    padding: 40px 60px;
+    position: relative;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .slide.active { display: flex; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ========== SLIDE TÍTULO ========== */
+  .slide-title {
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    text-align: center;
+  }
+
+  .slide-title h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: #ffd700;
+    text-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+    margin-bottom: 10px;
+  }
+
+  .slide-title .subtitle {
+    font-size: 1.5rem;
+    color: #b8b8d0;
+    margin-bottom: 40px;
+  }
+
+  .slide-title .emoji-row {
+    font-size: 3rem;
+    margin-bottom: 30px;
+    letter-spacing: 15px;
+  }
+
+  .slide-title .instructions {
+    font-size: 1.1rem;
+    color: #8888aa;
+    margin-top: 30px;
+  }
+
+  /* ========== SLIDES PERGUNTA ========== */
+  .slide-question {
+    background: linear-gradient(135deg, #0f0c29, #1a1a3e);
+    padding: 40px 80px;
+  }
+
+  .question-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    width: 100%;
+    max-width: 1100px;
+  }
+
+  .question-number {
+    background: #ffd700;
+    color: #1a1a2e;
+    font-weight: 700;
+    font-size: 1.2rem;
+    padding: 8px 18px;
+    border-radius: 25px;
+    white-space: nowrap;
+  }
+
+  .question-type {
+    font-size: 0.9rem;
+    color: #8888cc;
+    background: rgba(136,136,204,0.15);
+    padding: 5px 14px;
+    border-radius: 15px;
+  }
+
+  .question-text {
+    font-size: 1.55rem;
+    line-height: 1.5;
+    color: #ffffff;
+    max-width: 1100px;
+    width: 100%;
+    margin-bottom: 25px;
+    font-weight: 600;
+  }
+
+  .quote-box {
+    background: rgba(255, 215, 0, 0.08);
+    border-left: 4px solid #ffd700;
+    padding: 15px 25px;
+    margin-bottom: 25px;
+    border-radius: 0 12px 12px 0;
+    max-width: 1100px;
+    width: 100%;
+    font-style: italic;
+    font-size: 1.15rem;
+    line-height: 1.5;
+    color: #d0d0e8;
+  }
+
+  .quote-box .quote-source {
+    font-style: normal;
+    font-size: 0.85rem;
+    color: #8888aa;
+    margin-top: 8px;
+    display: block;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 1100px;
+    width: 100%;
+  }
+
+  .option {
+    background: rgba(255,255,255,0.06);
+    border: 2px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 16px 24px;
+    font-size: 1.2rem;
+    color: #d0d0e8;
+    transition: all 0.2s;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .option .option-letter {
+    background: rgba(255,215,0,0.15);
+    color: #ffd700;
+    font-weight: 700;
+    min-width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .option .option-text {
+    padding-top: 5px;
+    line-height: 1.4;
+  }
+
+  /* ========== V ou F ========== */
+  .vf-items {
+    max-width: 1100px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .vf-item {
+    background: rgba(255,255,255,0.06);
+    border: 2px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 18px 24px;
+    font-size: 1.15rem;
+    color: #d0d0e8;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    line-height: 1.4;
+  }
+
+  .vf-item .vf-marker {
+    background: rgba(255,215,0,0.15);
+    color: #ffd700;
+    font-weight: 700;
+    min-width: 50px;
+    height: 36px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+
+  /* ========== ASSOCIAÇÃO ========== */
+  .columns-container {
+    display: flex;
+    gap: 40px;
+    max-width: 1100px;
+    width: 100%;
+  }
+
+  .column-box {
+    flex: 1;
+    background: rgba(255,255,255,0.04);
+    border: 2px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 20px;
+  }
+
+  .column-box h3 {
+    font-size: 1rem;
+    color: #ffd700;
+    margin-bottom: 15px;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .column-item {
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+    font-size: 1.05rem;
+    line-height: 1.4;
+    color: #d0d0e8;
+  }
+
+  .column-item strong {
+    color: #ffd700;
+  }
+
+  /* ========== ABERTAS ========== */
+  .open-question-box {
+    max-width: 1100px;
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 2px dashed rgba(255,215,0,0.3);
+    border-radius: 16px;
+    padding: 30px;
+    text-align: center;
+  }
+
+  .open-question-box .hint {
+    font-size: 1rem;
+    color: #8888aa;
+    margin-top: 10px;
+  }
+
+  /* ========== SLIDES RESPOSTA ========== */
+  .slide-answer {
+    background: linear-gradient(135deg, #0a2e0a, #1a3a1a);
+  }
+
+  .answer-card {
+    background: rgba(0, 200, 80, 0.1);
+    border: 2px solid rgba(0, 200, 80, 0.3);
+    border-radius: 20px;
+    padding: 35px 45px;
+    max-width: 1000px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .answer-label {
+    font-size: 1rem;
+    color: #66cc88;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+  }
+
+  .answer-value {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #44ee88;
+    margin-bottom: 15px;
+  }
+
+  .answer-explanation {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: #c0e8c8;
+    max-width: 850px;
+    margin: 0 auto;
+  }
+
+  /* resposta V/F */
+  .answer-vf-list {
+    text-align: left;
+    max-width: 850px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .answer-vf-item {
+    font-size: 1.15rem;
+    color: #c0e8c8;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .vf-badge {
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    min-width: 30px;
+    text-align: center;
+  }
+
+  .vf-badge.v { background: rgba(0,200,80,0.25); color: #44ee88; }
+  .vf-badge.f { background: rgba(255,80,80,0.25); color: #ff6666; }
+
+  /* resposta associação */
+  .answer-assoc-list {
+    text-align: left;
+    max-width: 850px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .answer-assoc-item {
+    font-size: 1.15rem;
+    color: #c0e8c8;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+  }
+
+  .answer-assoc-item .arrow { color: #ffd700; font-size: 1.3rem; }
+
+  /* resposta abertas */
+  .answer-expected {
+    text-align: left;
+    max-width: 850px;
+    margin: 0 auto;
+  }
+
+  .answer-expected h3 {
+    color: #66cc88;
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+
+  .answer-expected ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .answer-expected li {
+    font-size: 1.1rem;
+    color: #c0e8c8;
+    padding: 6px 0;
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .answer-expected li::before {
+    content: '✓';
+    color: #44ee88;
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+  }
+
+  /* ========== SLIDE FINAL ========== */
+  .slide-end {
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    text-align: center;
+  }
+
+  .slide-end h1 {
+    font-size: 3rem;
+    color: #ffd700;
+    margin-bottom: 15px;
+  }
+
+  .slide-end p {
+    font-size: 1.4rem;
+    color: #b8b8d0;
+  }
+
+  /* ========== NAVEGAÇÃO ========== */
+  .nav-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    z-index: 100;
+  }
+
+  .nav-btn {
+    background: rgba(255,215,0,0.15);
+    border: 2px solid rgba(255,215,0,0.3);
+    color: #ffd700;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 10px 28px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+  }
+
+  .nav-btn:hover {
+    background: rgba(255,215,0,0.25);
+    transform: scale(1.05);
+  }
+
+  .nav-btn:active { transform: scale(0.97); }
+
+  .nav-btn.disabled {
+    opacity: 0.3;
+    pointer-events: none;
+  }
+
+  .slide-counter {
+    color: #8888aa;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #ffd700, #ff8c00);
+    transition: width 0.4s ease;
+    z-index: 101;
+  }
+
+  /* ========== SEÇÃO DIVISÓRIA ========== */
+  .slide-section {
+    background: linear-gradient(135deg, #1a1a3e, #2a1a4e);
+    text-align: center;
+  }
+
+  .slide-section h2 {
+    font-size: 2.2rem;
+    color: #ffd700;
+    margin-bottom: 10px;
+  }
+
+  .slide-section p {
+    font-size: 1.2rem;
+    color: #9999bb;
+  }
+
+  .section-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- ============================================================ -->
+<!-- SLIDE 0: TÍTULO -->
+<!-- ============================================================ -->
+<div class="slide slide-title active" id="slide-0">
+  <div class="emoji-row">🏰 🐉 👸 🧙 ⚔️</div>
+  <h1>Quiz: O Conto Maravilhoso</h1>
+  <div class="subtitle">Língua Portuguesa — 6º ano</div>
+  <p class="instructions">Use as setas ← → ou clique nos botões para navegar</p>
+</div>
+
+<!-- ============================================================ -->
+<!-- PARTE 1 — MÚLTIPLA ESCOLHA -->
+<!-- ============================================================ -->
+<div class="slide slide-section" id="slide-1">
+  <div class="section-icon">📝</div>
+  <h2>Parte 1 — Múltipla Escolha</h2>
+  <p>Questões 1 a 10 — Marque apenas UMA alternativa</p>
+</div>
+
+<!-- QUESTÃO 1 — PERGUNTA -->
+<div class="slide slide-question" id="slide-2">
+  <div class="question-header">
+    <span class="question-number">Questão 1</span>
+    <span class="question-type">Múltipla escolha</span>
+  </div>
+  <div class="question-text">O conto maravilhoso é um tipo de narrativa que tem características próprias. Qual alternativa apresenta uma característica desse gênero?</div>
+  <div class="options">
+    <div class="option"><span class="option-letter">A</span><span class="option-text">As histórias se passam em lugares reais e com datas definidas, como "em 2024, na cidade de São Paulo".</span></div>
+    <div class="option"><span class="option-letter">B</span><span class="option-text">Os personagens são pessoas comuns do dia a dia, sem nenhum elemento fora do normal.</span></div>
+    <div class="option"><span class="option-letter">C</span><span class="option-text">Acontecem fatos impossíveis na vida real, como feitiços, transformações e objetos mágicos.</span></div>
+    <div class="option"><span class="option-letter">D</span><span class="option-text">O narrador é sempre um dos personagens da história.</span></div>
+  </div>
+</div>
+
+<!-- QUESTÃO 1 — RESPOSTA -->
+<div class="slide slide-answer" id="slide-3">
+  <div class="answer-card">
+    <div class="answer-label">Resposta — Questão 1</div>
+    <div class="answer-value">C</div>
+    <div class="answer-explanation">Os contos maravilhosos se caracterizam por eventos impossíveis na vida real: magia, transformações, objetos encantados, seres sobrenaturais.</div>
+  </div>
+</div>
+
+<!-- QUESTÃO 2 — PERGUNTA -->
+<div class="slide slide-question" id="slide-4">
+  <div class="question-header">
+    <span class="question-number">Questão 2</span>
+    <span class="question-type">Múltipla escolha</span>
+  </div>
+  <div class="quote-box">
+    "Era uma vez um homem que tinha belas casas (...). Mas, por infelicidade, esse homem tinha a barba azul, o que o deixava tão feio e tão assustador que não havia mulher ou moça que não fugisse dele."
+  </div>
+  <div class="question-text">Esse tipo de início — "Era uma vez" — é muito comum nos contos maravilhosos. Por que ele é usado?</div>
+  <div class="options">
+    <div class="option"><span class="option-letter">A</span><span class="option-text">Para informar ao leitor o ano exato em que a história aconteceu.</span></div>
+    <div class="option"><span class="option-letter">B</span><span class="option-text">Para mostrar que a história é baseada em fatos reais.</span></div>
+    <div class="option"><span class="option-letter">C</span><span class="option-text">Para indicar que a história acontece em um tempo indefinido — não se sabe quando.</span></div>
+    <div class="option"><span class="option-letter">D</span><span class="option-text">Para deixar claro que a história é uma notícia de jornal.</span></div>
+  </div>
+</div>
+
+<!-- QUESTÃO 2 — RESPOSTA -->
+<div class="slide slide-answer" id="slide-5">
+  <div class="answer-card">
+    <div class="answer-label">Resposta — Questão 2</div>
+    <div class="answer-value">C</div>
+    <div class="answer-explanation">"Era uma vez" indica tempo indefinido — marca típica do conto maravilhoso. Não sabemos o ano nem a época exata.</div>
+  </div>
+</div>
+
+<!-- QUESTÃO 3 — PERGUNTA -->
+<div class="slide slide-question" id="slide-6">
+  <div class="question-header">
+    <span class="question-number">Questão 3</span>
+    <span class="question-type">Múltipla escolha</span>
+  </div>
+  <div class="question-text">Em <em>Rapunzel</em>, uma feiticeira tranca uma menina numa torre altíssima, sem escada nem porta, e usa os cabelos da moça como corda para subir.<br><br>Esse acontecimento é um exemplo de:</div>
+  <div class="options">
+    <div class="option"><span class="option-letter">A</span><span class="option-text">Um fato do cotidiano que poderia acontecer com qualquer pessoa.</span></div>
+    <div class="option"><span class="option-letter">B</span><span class="option-text">Um elemento mágico/sobrenatural, típico do conto maravilhoso.</span></div>
+    <div class="option"><span class="option-letter">C</span><span class="option-text">Uma informação científica sobre o crescimento do cabelo humano.</span></div>
+    <div class="option"><span class="option-letter">D</span><span class="option-text">Um acontecimento triste, mas totalmente comum na vida real.</span></div>
+  </div>
+</div>
+
+<!-- QUESTÃO 3 — RESPOSTA -->
+<div class="slide slide-answer" id="slide-7">
+  <div class="answer-card">
+    <div class="answer-label">Resposta — Questão 3</div>
+    <div class="answer-value">B</div>
+    <div class="answer-explanation">Cabelos usados como corda para subir uma torre sem porta é um elemento mágico/sobrenatural — impossível na vida real.</div>
+  </div>
+</div>
+
+<!-- QUESTÃO 4 — PERGUNTA -->
+<div class="slide slide-question" id="slide-8">
+  <div class="question-header">
+    <span class="question-number">Questão 4</span>
+    <span class="question-type">Múltipla escolha</span>
+  </div>
+  <div class="question-text">Toda narrativa tem uma estrutura — um começo, um meio e um fim. Leia:</div>
+  <div class="quote-box">
+    Em João e o Pé de Feijão, João e sua mãe viviam numa casinha pobre e só tinham uma vaca leiteira.
+    <span class="quote-source">— João e o Pé de Feijão</span>
+  </div>
+  <div class="question-text">Essa parte, onde conhecemos os personagens e a situação antes do problema aparecer, se chama:</div>
+  <div class="options">
+    <div class="option"><span class="option-letter">A</span><span class="option-text">Clímax</span></div>
+    <div class="option"><span class="option-letter">B</span><span class="option-text">Conflito</span></div>
+    <div class="option"><span class="option-letter">C</span><span class="option-text">Situação inicial</span></div>
+    <div class="option"><span class="option-letter">D</span><span class="option-text">Desfecho</span></div>
+  </div>
+</div>
+
+<!-- QUESTÃO 4 — RESPOSTA -->
+<div class="slide slide-answer" id="slide-9">
+  <div class="answer-card">
+    <div class="answer-label">Resposta — Questão 4</div>
+    <div class="answer-value">C</div>
+    <div class="answer-explanation">A situação inicial apresenta os personagens e o cenário antes do problema surgir.</div>
+  </div>
+</div>
+
+<!-- QUESTÃO 5 — PERGUNTA -->
+<div class="slide slide-question" id="slide-10">
+  <div class="question-header">
+    <span class="question-number">Questão 5</span>
+    <span class="question-type">Múltipla escolha</span>
+  </div>
+  <div class="question-text">Ainda em <em>João e o Pé de Feijão</em>, qual é o conflito — o problema principal que move a história?</div>
+  <div class="options">
+    <div class="option"><span class="option-letter">A</span><span class="option-text">João gosta de plantar feijão na horta da casa.</span></div>
+    <div class="option"><span class="option-letter">B</span><span class="option-text">A mãe de João quer comprar uma vaca nova.</span></div>
+    <div class="option"><span class="option-letter">C</span><span class="option-text">João e sua mãe são muito pobres — ele troca a vaca por feijões mágicos e precisa enfrentar o gigante.</span></div>
+    <div class="option"><span class="option-letter">D</span><span class="option-text">O gigante convida João para um jantar em seu castelo.</span></div>
+  </div>
+</div>
+
+<!-- QUESTÃO 5 — RESPOSTA -->
+<div class="slide slide-answer" id="slide-11">
+  <div class="answer-card">
+    <div class="answer-label">Resposta — Questão 5</div>
+    <div class="answer-value">C</div>
+    <div class="answer-explanation">O conflito é a pobreza da família + a troca da vaca por feijões mágicos + o enfrentamento com o gigante para conseguir riquezas.</div>
+  </div>
+</div>
+
+<!-- QUESTÃO 6 — PERGUNTA -->
+<div class="slide slide-question" id="slide-12">
+  <div class="question-header">
+    <span class="question-number">Questão 6</span>
+    <span class="question-type">Múltipla escolha</span>
+  </div>
+  <div class="question-text">Em <em>Chapeuzinho Vermelho</em>, o Lobo devora a avó e depois a menina. Ao final, um caçador abre a barriga do Lobo e as duas saem vivas.<br><br>O momento de maior tensão — quando parece que tudo está perdido — se chama:</div>
+  <div class="options">
+    <div class="option"><span class="option-letter">A</span><span class="option-text">Situação inicial</span></div>
+    <div class="option"><span class="option-letter">B</span><span class="option-text">Desfecho</span></div>
+    <div class="option"><span class="option-letter">C</span><span class="option-text">Moral da história</span></div>
+    <div class="option"><span class="option-letter">D</span><span class="option-text">Clímax</span></div>
+  </div>
+</div>
+
+<!-- QUESTÃO 6 — RESPOSTA -->
+<div class="slide slide-answer" id="slide-13">
+  <div class="answer-card">
+    <div class="answer-label">Resposta — Questão 6</div>
+    <div class="answer-value">D</div>
+    <div class="answer-explanation">O clímax é o ponto de maior tensão — quando o Lobo devora as duas e parece não haver mais saída.</div>
+  </div>
+</div>
+
+<!-- QUESTÃO 7 — PERGUNTA -->
+<div class="slide slide-question" id="slide-14">
+  <div class="question-header">
+    <span class="question-number">Questão 7</span>
+    <span class="question-type">Múltipla escolha</span>
+  </div>
+  <div class="question-text">Em <em>O Gato de Botas</em>, o gato ajuda seu dono (o filho mais novo do moleiro) a ficar rico e se casar com a princesa.<br><br>O gato desempenha o papel de:</div>
+  <div class="options">
+    <div class="option"><span class="option-letter">A</span><span class="option-text">Vilão — porque engana todo mundo.</span></div>
+    <div class="option"><span class="option-letter">B</span><span class="option-text">Auxiliar mágico — porque ajuda o herói a vencer os desafios.</span></div>
+    <div class="option"><span class="option-letter">C</span><span class="option-text">Narrador — porque conta a história.</span></div>
+    <div class="option"><span class="option-letter">D</span><span class="option-text">Antagonista — porque atrapalha o herói.</span></div>
+  </div>
+</div>
+
+<!-- QUESTÃO 7 — RESPOSTA -->
+<div class="slide slide-answer" id="slide-15">
+  <div class="answer-card">
+    <div class="answer-label">Resposta — Questão 7</div>
+    <div class="answer-value">B</div>
+    <div class="answer-explanation">O Gato é o auxiliar mágico: usa esperteza e artimanhas para ajudar o herói a alcançar a felicidade.</div>
+  </div>
+</div>
+
+<!-- QUESTÃO 8 — PERGUNTA -->
+<div class="slide slide-question" id="slide-16">
+  <div class="question-header">
+    <span class="question-number">Questão 8</span>
+    <span class="question-type">Múltipla escolha</span>
+  </div>
+  <div class="question-text">Em <em>Rapunzel</em>, a feiticeira tranca a moça na torre e tenta impedir que ela viva em liberdade. A feiticeira cumpre o papel de:</div>
+  <div class="options">
+    <div class="option"><span class="option-letter">A</span><span class="option-text">Protagonista</span></div>
+    <div class="option"><span class="option-letter">B</span><span class="option-text">Auxiliar mágico</span></div>
+    <div class="option"><span class="option-letter">C</span><span class="option-text">Antagonista (vilã)</span></div>
+    <div class="option"><span class="option-letter">D</span><span class="option-text">Narradora</span></div>
+  </div>
+</div>
+
+<!-- QUESTÃO 8 — RESPOSTA -->
+<div class="slide slide-answer" id="slide-17">
+  <div class="answer-card">
+    <div class="answer-label">Resposta — Questão 8</div>
+    <div class="answer-value">C</div>
+    <div class="answer-explanation">A feiticeira é a antagonista — ela cria o obstáculo principal que a protagonista precisa superar.</div>
+  </div>
+</div>
+
+<!-- QUESTÃO 9 — PERGUNTA -->
+<div class="slide slide-question" id="slide-18">
+  <div class="question-header">
+    <span class="question-number">Questão 9</span>
+    <span class="question-type">Múltipla escolha</span>
+  </div>
+  <div class="quote-box">
+    A mãe de Chapeuzinho pediu que ela levasse bolo e vinho para a avó doente, mas avisou: "Não se desvie do caminho!"
+    <span class="quote-source">— Chapeuzinho Vermelho</span>
+  </div>
+  <div class="question-text">Chapeuzinho desobedece e conversa com o Lobo. Que ensinamento se pode tirar dessa passagem?</div>
+  <div class="options">
+    <div class="option"><span class="option-letter">A</span><span class="option-text">Devemos sempre conversar com estranhos.</span></div>
+    <div class="option"><span class="option-letter">B</span><span class="option-text">Desobedecer os conselhos de quem nos protege pode trazer perigos.</span></div>
+    <div class="option"><span class="option-letter">C</span><span class="option-text">Lobos são animais de estimação.</span></div>
+    <div class="option"><span class="option-letter">D</span><span class="option-text">Caminhar pela floresta é sempre seguro.</span></div>
+  </div>
+</div>
+
+<!-- QUESTÃO 9 — RESPOSTA -->
+<div class="slide slide-answer" id="slide-19">
+  <div class="answer-card">
+    <div class="answer-label">Resposta — Questão 9</div>
+    <div class="answer-value">B</div>
+    <div class="answer-explanation">A moral da história: desobedecer conselhos de proteção pode trazer consequências perigosas.</div>
+  </div>
+</div>
+
+<!-- QUESTÃO 10 — PERGUNTA -->
+<div class="slide slide-question" id="slide-20">
+  <div class="question-header">
+    <span class="question-number">Questão 10</span>
+    <span class="question-type">Múltipla escolha</span>
+  </div>
+  <div class="question-text">Os contos maravilhosos costumam terminar de uma forma muito parecida. Qual é a forma típica?</div>
+  <div class="options">
+    <div class="option"><span class="option-letter">A</span><span class="option-text">Com um final triste, em que o herói morre.</span></div>
+    <div class="option"><span class="option-letter">B</span><span class="option-text">Com um final aberto, em que não sabemos o que aconteceu.</span></div>
+    <div class="option"><span class="option-letter">C</span><span class="option-text">Com um final feliz, em que o bem vence o mal e os problemas se resolvem.</span></div>
+    <div class="option"><span class="option-letter">D</span><span class="option-text">Com um final confuso, sem nenhuma explicação.</span></div>
+  </div>
+</div>
+
+<!-- QUESTÃO 10 — RESPOSTA -->
+<div class="slide slide-answer" id="slide-21">
+  <div class="answer-card">
+    <div class="answer-label">Resposta — Questão 10</div>
+    <div class="answer-value">C</div>
+    <div class="answer-explanation">O final feliz é marca registrada do conto maravilhoso: o bem vence, os problemas se resolvem.</div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PARTE 2 — VERDADEIRO OU FALSO -->
+<!-- ============================================================ -->
+<div class="slide slide-section" id="slide-22">
+  <div class="section-icon">✅ ❌</div>
+  <h2>Parte 2 — Verdadeiro ou Falso</h2>
+  <p>Questões 11 a 15 — Responda V ou F</p>
+</div>
+
+<!-- QUESTÃO 11-15 — PERGUNTA -->
+<div class="slide slide-question" id="slide-23">
+  <div class="question-header">
+    <span class="question-number">Questões 11 a 15</span>
+    <span class="question-type">Verdadeiro ou Falso</span>
+  </div>
+  <div class="question-text">Responda (V) para verdadeiro ou (F) para falso:</div>
+  <div class="vf-items">
+    <div class="vf-item">
+      <span class="vf-marker">11</span>
+      <span>Nos contos maravilhosos, o tempo e o espaço são geralmente <strong>indefinidos</strong> — "num reino distante", "há muito tempo".</span>
+    </div>
+    <div class="vf-item">
+      <span class="vf-marker">12</span>
+      <span>O conto maravilhoso é uma narrativa <strong>inventada pelos autores dos livros didáticos</strong> e não existia antes dos livros.</span>
+    </div>
+    <div class="vf-item">
+      <span class="vf-marker">13</span>
+      <span>Fadas, bruxas, gigantes, animais que falam e objetos encantados são exemplos de <strong>elementos sobrenaturais</strong> dos contos maravilhosos.</span>
+    </div>
+    <div class="vf-item">
+      <span class="vf-marker">14</span>
+      <span>Em <em>O Gato de Botas</em>, o filho mais novo do moleiro recebeu de herança <strong>um castelo e muitas terras</strong>.</span>
+    </div>
+    <div class="vf-item">
+      <span class="vf-marker">15</span>
+      <span>O narrador de <em>Chapeuzinho Vermelho</em> é um <strong>narrador-observador</strong> — conta a história de fora, em 3ª pessoa.</span>
+    </div>
+  </div>
+</div>
+
+<!-- QUESTÃO 11-15 — RESPOSTA -->
+<div class="slide slide-answer" id="slide-24">
+  <div class="answer-card">
+    <div class="answer-label">Respostas — Questões 11 a 15</div>
+    <div class="answer-vf-list" style="margin-top: 20px;">
+      <div class="answer-vf-item"><span class="vf-badge v">V</span> <strong>11.</strong> Tempo e espaço indefinidos são características do gênero.</div>
+      <div class="answer-vf-item"><span class="vf-badge f">F</span> <strong>12.</strong> Os contos existiam muito antes dos livros — nasceram na tradição oral.</div>
+      <div class="answer-vf-item"><span class="vf-badge v">V</span> <strong>13.</strong> Todos são exemplos clássicos de elementos sobrenaturais.</div>
+      <div class="answer-vf-item"><span class="vf-badge f">F</span> <strong>14.</strong> Ele recebeu apenas o gato. Terras e castelo ficaram com os irmãos mais velhos.</div>
+      <div class="answer-vf-item"><span class="vf-badge v">V</span> <strong>15.</strong> O narrador conta de fora, em 3ª pessoa, como observador.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PARTE 3 — ASSOCIAÇÃO DE COLUNAS -->
+<!-- ============================================================ -->
+<div class="slide slide-section" id="slide-25">
+  <div class="section-icon">🔗</div>
+  <h2>Parte 3 — Associação de Colunas</h2>
+  <p>Questões 16 e 17 — Ligue as colunas</p>
+</div>
+
+<!-- QUESTÃO 16 — PERGUNTA -->
+<div class="slide slide-question" id="slide-26">
+  <div class="question-header">
+    <span class="question-number">Questão 16</span>
+    <span class="question-type">Associação de colunas</span>
+  </div>
+  <div class="question-text">Ligue cada parte da narrativa à sua definição:</div>
+  <div class="columns-container">
+    <div class="column-box">
+      <h3>Coluna A</h3>
+      <div class="column-item"><strong>(1)</strong> Situação inicial</div>
+      <div class="column-item"><strong>(2)</strong> Conflito</div>
+      <div class="column-item"><strong>(3)</strong> Clímax</div>
+      <div class="column-item"><strong>(4)</strong> Desfecho</div>
+    </div>
+    <div class="column-box">
+      <h3>Coluna B</h3>
+      <div class="column-item"><strong>( &nbsp; )</strong> Momento de maior tensão da história</div>
+      <div class="column-item"><strong>( &nbsp; )</strong> Como a história termina; resolução dos problemas</div>
+      <div class="column-item"><strong>( &nbsp; )</strong> Apresentação dos personagens e do cenário</div>
+      <div class="column-item"><strong>( &nbsp; )</strong> O problema ou desafio que o personagem enfrenta</div>
+    </div>
+  </div>
+</div>
+
+<!-- QUESTÃO 16 — RESPOSTA -->
+<div class="slide slide-answer" id="slide-27">
+  <div class="answer-card">
+    <div class="answer-label">Resposta — Questão 16</div>
+    <div class="answer-assoc-list" style="margin-top: 20px;">
+      <div class="answer-assoc-item"><strong>(1) Situação inicial</strong> <span class="arrow">→</span> Apresentação dos personagens e do cenário</div>
+      <div class="answer-assoc-item"><strong>(2) Conflito</strong> <span class="arrow">→</span> O problema ou desafio que o personagem enfrenta</div>
+      <div class="answer-assoc-item"><strong>(3) Clímax</strong> <span class="arrow">→</span> Momento de maior tensão da história</div>
+      <div class="answer-assoc-item"><strong>(4) Desfecho</strong> <span class="arrow">→</span> Como a história termina; resolução dos problemas</div>
+    </div>
+    <div class="answer-explanation" style="margin-top: 20px;">Ordem na Coluna B: <strong>(3), (4), (1), (2)</strong></div>
+  </div>
+</div>
+
+<!-- QUESTÃO 17 — PERGUNTA -->
+<div class="slide slide-question" id="slide-28">
+  <div class="question-header">
+    <span class="question-number">Questão 17</span>
+    <span class="question-type">Associação de colunas</span>
+  </div>
+  <div class="question-text">Ligue cada personagem ao papel que desempenha:</div>
+  <div class="columns-container">
+    <div class="column-box">
+      <h3>Personagem</h3>
+      <div class="column-item"><strong>(1)</strong> O Gato <em>(O Gato de Botas)</em></div>
+      <div class="column-item"><strong>(2)</strong> O Lobo <em>(Chapeuzinho Vermelho)</em></div>
+      <div class="column-item"><strong>(3)</strong> A Feiticeira <em>(Rapunzel)</em></div>
+      <div class="column-item"><strong>(4)</strong> João <em>(João e o Pé de Feijão)</em></div>
+    </div>
+    <div class="column-box">
+      <h3>Papel</h3>
+      <div class="column-item"><strong>( &nbsp; )</strong> Antagonista — prende a heroína</div>
+      <div class="column-item"><strong>( &nbsp; )</strong> Herói — enfrenta o gigante</div>
+      <div class="column-item"><strong>( &nbsp; )</strong> Auxiliar mágico — ajuda o dono</div>
+      <div class="column-item"><strong>( &nbsp; )</strong> Antagonista — engana e devora</div>
+    </div>
+  </div>
+</div>
+
+<!-- QUESTÃO 17 — RESPOSTA -->
+<div class="slide slide-answer" id="slide-29">
+  <div class="answer-card">
+    <div class="answer-label">Resposta — Questão 17</div>
+    <div class="answer-assoc-list" style="margin-top: 20px;">
+      <div class="answer-assoc-item"><strong>(1) O Gato</strong> <span class="arrow">→</span> Auxiliar mágico — ajuda o dono</div>
+      <div class="answer-assoc-item"><strong>(2) O Lobo</strong> <span class="arrow">→</span> Antagonista — engana e devora</div>
+      <div class="answer-assoc-item"><strong>(3) A Feiticeira</strong> <span class="arrow">→</span> Antagonista — prende a heroína</div>
+      <div class="answer-assoc-item"><strong>(4) João</strong> <span class="arrow">→</span> Herói — enfrenta o gigante</div>
+    </div>
+    <div class="answer-explanation" style="margin-top: 20px;">Ordem na Coluna B: <strong>(3), (4), (1), (2)</strong></div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PARTE 4 — QUESTÕES ABERTAS -->
+<!-- ============================================================ -->
+<div class="slide slide-section" id="slide-30">
+  <div class="section-icon">💬</div>
+  <h2>Parte 4 — Questões Abertas</h2>
+  <p>Questões 18 a 20 — Responda com suas palavras (1 a 3 frases)</p>
+</div>
+
+<!-- QUESTÃO 18 — PERGUNTA -->
+<div class="slide slide-question" id="slide-31">
+  <div class="question-header">
+    <span class="question-number">Questão 18</span>
+    <span class="question-type">Resposta aberta</span>
+  </div>
+  <div class="question-text">Escolha um dos quatro contos (<em>O Gato de Botas</em>, <em>Chapeuzinho Vermelho</em>, <em>Rapunzel</em> ou <em>João e o Pé de Feijão</em>) e identifique <strong>um elemento mágico ou sobrenatural</strong>.<br><br>Explique por que esse elemento não poderia acontecer na vida real.</div>
+  <div class="open-question-box">
+    <div class="hint">Discuta em dupla e responda no caderno</div>
+  </div>
+</div>
+
+<!-- QUESTÃO 18 — RESPOSTA -->
+<div class="slide slide-answer" id="slide-32">
+  <div class="answer-card">
+    <div class="answer-label">Respostas esperadas — Questão 18</div>
+    <div class="answer-expected" style="margin-top: 20px;">
+      <h3>Exemplos aceitáveis:</h3>
+      <ul>
+        <li><strong>Gato de Botas:</strong> um gato que fala, usa botas e faz planos</li>
+        <li><strong>Rapunzel:</strong> cabelos longos o suficiente para escalar uma torre</li>
+        <li><strong>João e o Pé de Feijão:</strong> feijões que crescem até o céu em uma noite</li>
+        <li><strong>Chapeuzinho:</strong> um lobo que fala, se disfarça de avó e pessoas saem vivas de sua barriga</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- QUESTÃO 19 — PERGUNTA -->
+<div class="slide slide-question" id="slide-33">
+  <div class="question-header">
+    <span class="question-number">Questão 19</span>
+    <span class="question-type">Resposta aberta</span>
+  </div>
+  <div class="question-text">Os contos maravilhosos eram histórias contadas de boca em boca, passadas de geração em geração. Só depois foram escritas em livros. Isso se chama <strong>tradição oral</strong>.<br><br>Na sua opinião, por que essas histórias continuam sendo contadas até hoje, mesmo depois de tantos anos?</div>
+  <div class="open-question-box">
+    <div class="hint">Discuta em dupla e responda no caderno</div>
+  </div>
+</div>
+
+<!-- QUESTÃO 19 — RESPOSTA -->
+<div class="slide slide-answer" id="slide-34">
+  <div class="answer-card">
+    <div class="answer-label">Respostas esperadas — Questão 19</div>
+    <div class="answer-expected" style="margin-top: 20px;">
+      <h3>O aluno deve mencionar pelo menos uma razão:</h3>
+      <ul>
+        <li>As histórias ensinam lições importantes</li>
+        <li>São divertidas e despertam a imaginação</li>
+        <li>Falam de sentimentos universais (medo, coragem, amor)</li>
+        <li>Pais e avós continuam contando para os filhos e netos</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- QUESTÃO 20 — PERGUNTA -->
+<div class="slide slide-question" id="slide-35">
+  <div class="question-header">
+    <span class="question-number">Questão 20</span>
+    <span class="question-type">Resposta aberta</span>
+  </div>
+  <div class="question-text">Compare os finais de <em>Chapeuzinho Vermelho</em> e <em>O Gato de Botas</em>.<br><br>O que eles têm <strong>em comum</strong> que é típico do conto maravilhoso?</div>
+  <div class="open-question-box">
+    <div class="hint">Discuta em dupla e responda no caderno</div>
+  </div>
+</div>
+
+<!-- QUESTÃO 20 — RESPOSTA -->
+<div class="slide slide-answer" id="slide-36">
+  <div class="answer-card">
+    <div class="answer-label">Respostas esperadas — Questão 20</div>
+    <div class="answer-expected" style="margin-top: 20px;">
+      <h3>O aluno deve identificar:</h3>
+      <ul>
+        <li>Ambos têm <strong>final feliz</strong></li>
+        <li>Em Chapeuzinho — a menina e a avó são salvas pelo caçador</li>
+        <li>Em Gato de Botas — o filho do moleiro fica rico e se casa com a princesa</li>
+        <li>O bem vence o mal — marca registrada do conto maravilhoso</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SLIDE FINAL -->
+<!-- ============================================================ -->
+<div class="slide slide-end" id="slide-37">
+  <div class="emoji-row">🎉 🏰 📚 ⭐</div>
+  <h1>Fim do Quiz!</h1>
+  <p>Parabéns pela participação!</p>
+</div>
+
+<!-- ============================================================ -->
+<!-- NAVEGAÇÃO -->
+<!-- ============================================================ -->
+<div class="nav-bar">
+  <button class="nav-btn" id="btnPrev" onclick="prevSlide()">← Anterior</button>
+  <span class="slide-counter" id="slideCounter">1 / 38</span>
+  <button class="nav-btn" id="btnNext" onclick="nextSlide()">Próximo →</button>
+</div>
+
+<script>
+  let current = 0;
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+
+  function showSlide(n) {
+    slides[current].classList.remove('active');
+    current = n;
+    if (current < 0) current = 0;
+    if (current >= total) current = total - 1;
+    slides[current].classList.add('active');
+    slides[current].style.animation = 'none';
+    slides[current].offsetHeight; // reflow
+    slides[current].style.animation = '';
+
+    document.getElementById('slideCounter').textContent = (current + 1) + ' / ' + total;
+    document.getElementById('btnPrev').classList.toggle('disabled', current === 0);
+    document.getElementById('btnNext').classList.toggle('disabled', current === total - 1);
+    document.getElementById('progressBar').style.width = ((current + 1) / total * 100) + '%';
+  }
+
+  function nextSlide() { showSlide(current + 1); }
+  function prevSlide() { showSlide(current - 1); }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') { e.preventDefault(); nextSlide(); }
+    if (e.key === 'ArrowLeft' || e.key === 'Backspace') { e.preventDefault(); prevSlide(); }
+    if (e.key === 'Home') { e.preventDefault(); showSlide(0); }
+    if (e.key === 'End') { e.preventDefault(); showSlide(total - 1); }
+    if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement) { document.documentElement.requestFullscreen(); }
+      else { document.exitFullscreen(); }
+    }
+  });
+
+  // Swipe touch
+  let touchStartX = 0;
+  document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; });
+  document.addEventListener('touchend', e => {
+    const diff = e.changedTouches[0].screenX - touchStartX;
+    if (diff < -50) nextSlide();
+    if (diff > 50) prevSlide();
+  });
+
+  showSlide(0);
+</script>
+</body>
+</html>
